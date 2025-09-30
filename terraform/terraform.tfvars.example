@@ -1,0 +1,17 @@
+aws_region  = "us-east-1"
+project_name = "ai-model-processing"
+vpc_cidr    = "10.0.0.0/16"
+
+# Generate with: ssh-keygen -t rsa -b 4096 -f ~/.ssh/ai-processing-key
+ec2_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC... your-public-key-here"
+
+private_subnet_cidrs = ["10.0.1.0/24", "10.0.2.0/24", "10.0.3.0/24"]
+public_subnet_cidrs  = ["10.0.101.0/24", "10.0.102.0/24", "10.0.103.0/24"]
+
+common_tags = {
+  Project     = "AI Model Processing"
+  Environment = "dev"
+  Owner       = "YourName"
+  ManagedBy   = "Terraform"
+  CostCenter  = "Engineering"
+}

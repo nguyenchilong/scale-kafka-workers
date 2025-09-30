@@ -1,0 +1,56 @@
+routing_rules:
+  file_extensions:
+    ".pt":
+      worker_type: gpu
+      priority: high
+      estimated_time_minutes: 60
+    
+    ".pth":
+      worker_type: gpu
+      priority: high
+      estimated_time_minutes: 60
+    
+    ".h5":
+      worker_type: gpu
+      priority: high
+      estimated_time_minutes: 45
+    
+    ".csv":
+      worker_type: cpu
+      priority: medium
+      estimated_time_minutes: 15
+    
+    ".parquet":
+      worker_type: memory
+      priority: medium
+      estimated_time_minutes: 30
+  
+  job_patterns:
+    - pattern: ".*train.*"
+      worker_type: gpu
+      priority: high
+    
+    - pattern: ".*inference.*"
+      worker_type: gpu
+      priority: medium
+    
+    - pattern: ".*preprocess.*"
+      worker_type: cpu
+      priority: medium
+  
+  file_size_routing:
+    small:
+      max_size_mb: 100
+      worker_type: cpu
+    
+    medium:
+      max_size_mb: 1024
+      worker_type: gpu
+    
+    large:
+      max_size_mb: 10240
+      worker_type: memory
+    
+    xlarge:
+      min_size_mb: 10240
+      worker_type: memory

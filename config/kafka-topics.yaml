@@ -1,0 +1,36 @@
+kafka_topics:
+  model-training:
+    partitions: 10
+    replication_factor: 3
+    retention_hours: 168  # 7 days
+    cleanup_policy: delete
+  
+  inference-gpu:
+    partitions: 8
+    replication_factor: 3
+    retention_hours: 24
+    cleanup_policy: delete
+  
+  data-preprocessing:
+    partitions: 15
+    replication_factor: 3
+    retention_hours: 72
+    cleanup_policy: delete
+  
+  inference-cpu:
+    partitions: 20
+    replication_factor: 3
+    retention_hours: 24
+    cleanup_policy: delete
+  
+  large-model-loading:
+    partitions: 5
+    replication_factor: 3
+    retention_hours: 48
+    cleanup_policy: delete
+  
+  memory-intensive:
+    partitions: 6
+    replication_factor: 3
+    retention_hours: 48
+    cleanup_policy: delete

@@ -1,0 +1,25 @@
+{
+	"job_id": "example-job-001",
+	"job_name": "pytorch_model_training",
+	"file_location": "s3://ai-model-processing-bucket/models/resnet50.pt",
+	"file_size": 102400000,
+	"file_type": ".pt",
+	"metadata": {
+		"model_type": "pytorch",
+		"architecture": "resnet50",
+		"training_epochs": 100,
+		"batch_size": 32,
+		"learning_rate": 0.001,
+		"optimizer": "adam"
+	},
+	"routing_info": {
+		"worker_type": "gpu",
+		"topic": "model-training",
+		"priority": "high",
+		"requirements": {
+			"min_cpu": 4,
+			"min_memory_gb": 16,
+			"min_gpu": 1
+		}
+	}
+}

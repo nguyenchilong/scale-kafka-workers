@@ -1,0 +1,137 @@
+scaling_policies:
+  gpu:
+    # Scale up policy
+    scale_up:
+      metric: CPUUtilization
+      threshold: 80
+      evaluation_periods: 2
+      period: 120
+      statistic: Average
+      adjustment_type: ChangeInCapacity
+      scaling_adjustment: 2
+      cooldown: 300
+    
+    # Scale down policy
+    scale_down:
+      metric: CPUUtilization
+      threshold: 20
+      evaluation_periods: 2
+      period: 120
+      statistic: Average
+      adjustment_type: ChangeInCapacity
+      scaling_adjustment: -1
+      cooldown: 300
+    
+    # Target tracking policy
+    target_tracking:
+      metric: CPUUtilization
+      target_value: 70
+      scale_in_cooldown: 300
+      scale_out_cooldown: 180
+    
+    # Queue-based scaling
+    queue_scaling:
+      metric: KafkaConsumerLag
+      scale_up_threshold: 50
+      scale_down_threshold: 5
+      evaluation_periods: 2
+      cooldown: 300
+  
+  cpu:
+    scale_up:
+      metric: CPUUtilization
+      threshold: 75
+      evaluation_periods: 2
+      period: 120
+      statistic: Average
+      adjustment_type: ChangeInCapacity
+      scaling_adjustment: 3
+      cooldown: 180
+    
+    scale_down:
+      metric: CPUUtilization
+      threshold: 30
+      evaluation_periods: 2
+      period: 120
+      statistic: Average
+      adjustment_type: ChangeInCapacity
+      scaling_adjustment: -2
+      cooldown: 300
+    
+    target_tracking:
+      metric: CPUUtilization
+      target_value: 75
+      scale_in_cooldown: 300
+      scale_out_cooldown: 120
+    
+    queue_scaling:
+      metric: KafkaConsumerLag
+      scale_up_threshold: 100
+      scale_down_threshold: 10
+      evaluation_periods: 2
+      cooldown: 180
+  
+  memory:
+    scale_up:
+      metric: MemoryUtilization
+      threshold: 80
+      evaluation_periods: 2
+      period: 120
+      statistic: Average
+      adjustment_type: ChangeInCapacity
+      scaling_adjustment: 1
+      cooldown: 600
+    
+    scale_down:
+      metric: MemoryUtilization
+      threshold: 25
+      evaluation_periods: 2
+      period: 120
+      statistic: Average
+      adjustment_type: ChangeInCapacity
+      scaling_adjustment: -1
+      cooldown: 900
+    
+    target_tracking:
+      metric: MemoryUtilization
+      target_value: 70
+      scale_in_cooldown: 900
+      scale_out_cooldown: 600
+    
+    queue_scaling:
+      metric: KafkaConsumerLag
+      scale_up_threshold: 20
+      scale_down_threshold: 2
+      evaluation_periods: 2
+      cooldown: 600
+
+# Advanced policies
+advanced_policies:
+  predictive_scaling:
+    enabled: false
+    forecast_interval: 300
+    schedule_ahead_time: 600
+    max_capacity_buffer: 10
+  
+  step_scaling:
+    gpu:
+      - lower_bound: 0
+        upper_bound: 20
+        scaling_adjustment: 0
+      - lower_bound: 20
+        upper_bound: 40
+        scaling_adjustment: 1
+      - lower_bound: 40
+        upper_bound: null
+        scaling_adjustment: 2
+    
+    cpu:
+      - lower_bound: 0
+        upper_bound: 30
+        scaling_adjustment: 0
+      - lower_bound: 30
+        upper_bound: 50
+        scaling_adjustment: 2
+      - lower_bound: 50
+        upper_bound: null
+        scaling_adjustment: 3

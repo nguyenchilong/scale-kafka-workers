@@ -1,0 +1,78 @@
+worker_types:
+  gpu:
+    instance_types:
+      - g4dn.xlarge
+      - g4dn.2xlarge
+      - g4dn.4xlarge
+    
+    topics:
+      - model-training
+      - inference-gpu
+      - deep-learning
+    
+    processing_capabilities:
+      - pytorch_training
+      - tensorflow_training
+      - cuda_processing
+      - model_inference
+    
+    scaling_config:
+      min_capacity: 1
+      max_capacity: 50
+      target_cpu_utilization: 70
+      scale_up_cooldown: 300
+      scale_down_cooldown: 600
+    
+    monitoring:
+      gpu_utilization_threshold: 80
+      memory_utilization_threshold: 85
+  
+  cpu:
+    instance_types:
+      - c5.large
+      - c5.xlarge
+      - c5.2xlarge
+      - c5.4xlarge
+    
+    topics:
+      - data-preprocessing
+      - inference-cpu
+      - batch-processing
+    
+    processing_capabilities:
+      - data_cleaning
+      - feature_extraction
+      - lightweight_inference
+      - file_conversion
+    
+    scaling_config:
+      min_capacity: 2
+      max_capacity: 100
+      target_cpu_utilization: 75
+      scale_up_cooldown: 180
+      scale_down_cooldown: 300
+  
+  memory:
+    instance_types:
+      - r5.xlarge
+      - r5.2xlarge
+      - r5.4xlarge
+      - r5.8xlarge
+    
+    topics:
+      - large-model-loading
+      - memory-intensive
+      - big-data-processing
+    
+    processing_capabilities:
+      - large_model_inference
+      - memory_intensive_training
+      - graph_processing
+      - large_dataset_analysis
+    
+    scaling_config:
+      min_capacity: 1
+      max_capacity: 20
+      target_memory_utilization: 80
+      scale_up_cooldown: 600
+      scale_down_cooldown: 900

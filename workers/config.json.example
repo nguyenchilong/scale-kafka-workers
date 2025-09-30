@@ -1,0 +1,17 @@
+{
+  "worker_name": "gpu",
+  "kafka_bootstrap_servers": "localhost:9092",
+  "kafka_topics": ["model-training", "inference-gpu"],
+  "consumer_group": "gpu-workers",
+  "s3_bucket_name": "ai-model-processing-bucket",
+  "resources": {
+    "cpu_cores": 4,
+    "memory_gb": 16,
+    "gpu_count": 1
+  },
+  "capabilities": {
+    "can_train_models": true,
+    "can_process_large_data": false,
+    "parallel_processing": true
+  }
+}
